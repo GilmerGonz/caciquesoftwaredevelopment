@@ -7,7 +7,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: '¿Cuánto cuesta?',
     answer:
-      'Depende de lo que necesite tu negocio. En el diagnóstico gratis te damos un precio claro, sin compromiso. Puedes pagar por transferencia local, Zelle, USDT o SWIFT.',
+      'Una página web tiene un precio estándar de 180 USD e incluye dominio propio y hosting por 1 año con certificado SSL, más la redacción SEO. Para software, automatizaciones o asistentes con IA, te damos un precio claro en el diagnóstico gratis, sin compromiso. Puedes pagar por transferencia local, Zelle, USDT o SWIFT.',
   },
   {
     question: '¿Cuánto tarda?',

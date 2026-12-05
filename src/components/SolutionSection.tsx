@@ -41,6 +41,21 @@ export const SolutionSection: React.FC = () => {
           ))}
         </div>
 
+        <Reveal className="mt-12" delay={100}>
+          <div className="bg-white border border-[#0a0a0a] p-6 md:p-8 grid md:grid-cols-[auto_1fr] gap-6 md:gap-12 items-center">
+            <div>
+              <span className="badge mb-3">¿Solo necesitas tu página web?</span>
+              <p className="font-headline font-black text-6xl md:text-7xl leading-none m-0">180 USD</p>
+              <p className="font-body text-sm text-[#555555] m-0 mt-1">Precio estándar por página web</p>
+            </div>
+            <ul className="list-none p-0 m-0 grid sm:grid-cols-2 gap-x-6 gap-y-2 font-body text-[15px] text-[#0a0a0a]">
+              <li>✓ Dominio propio por 1 año</li>
+              <li>✓ Hosting por 1 año con SSL</li>
+              <li>✓ Redacción SEO para aparecer en Google</li>
+              <li>✓ Demo funcional en 3 días</li>
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
