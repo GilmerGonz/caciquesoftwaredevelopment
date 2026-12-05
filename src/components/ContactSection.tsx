@@ -1,98 +1,148 @@
-import React from 'react';
-import { ScrollReveal } from './ScrollReveal';
+import React, { useState } from 'react';
+import { CTA_LABEL, CONTACT_EMAIL, buildWhatsAppUrl, DEFAULT_WA_MESSAGE } from '../config';
+import { trackEvent } from '../analytics';
 
-interface ContactSectionProps {
-  onOpenConsultation: () => void;
-}
+export const ContactSection: React.FC = () => {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [details, setDetails] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [sent, setSent] = useState(false);
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenConsultation }) => {
+  const message = () =>
+    `Hola Cacique, soy ${name}.\n` +
+    `Mi WhatsApp: ${phone}\n` +
+    `Lo que más me quita tiempo o me estresa: ${details || 'Quiero un diagnóstico gratis para ordenar mi negocio.'}`;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !phone.trim() || !consent) return;
+    trackEvent('generate_lead', { method: 'whatsapp_form' });
+    window.open(buildWhatsAppUrl(message()), '_blank', 'noopener');
+    setSent(true);
+  };
+
+  const inputClass =
+    'w-full bg-white border border-[#0a0a0a] p-3.5 font-body text-base text-[#0a0a0a] focus:outline-none focus:ring-2 focus:ring-[#0a0a0a]';
+  const labelClass = 'block font-body text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] mb-1.5';
+
   return (
-    <section id="contacto" className="py-[clamp(80px,12vh,140px)] bg-[#F5F5F5] relative z-10 border-t border-[#1a1a1a]">
-      <div className="max-w-[850px] mx-auto px-4 sm:px-8 md:px-12 text-center">
-        <ScrollReveal direction="up" delay={0.05}>
-          <span className="badge mb-6 inline-block">CONTACTO DIRECTO</span>
-          <h2 className="font-headline font-black text-[clamp(42px,9vw,92px)] leading-[0.95] uppercase text-[#0a0a0a] mb-6">
-            DECIDISTE CRECER. AHORA HAZLO REAL.
+    <section id="diagnostico" className="bg-[#0a0a0a] py-16 md:py-24 px-4 sm:px-8">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-start">
+        <div className="text-[#F5F5F5]">
+          <h2 className="font-headline font-black text-[clamp(36px,6vw,66px)] leading-none m-0 mb-5">
+            Empieza a tener orden esta semana
           </h2>
-          <p className="font-body font-light text-[clamp(18px,2vw,24px)] leading-[1.4] text-[#555555] max-w-[620px] mx-auto mb-10">
-            Una conversación puede cambiar el rumbo de tu negocio. Empecemos hoy.
+          <p className="font-body text-lg font-light text-[#cccccc] leading-relaxed mb-6">
+            Cuéntanos qué te estresa de tu negocio. En una llamada gratis de 30 minutos te decimos cómo
+            resolverlo y cuánto costaría.
           </p>
+          <ul className="list-none p-0 m-0 space-y-2 font-body text-[15px] text-[#F5F5F5]">
+            <li>✓ Respuesta en menos de 24 horas</li>
+            <li>✓ Prototipo funcional en 3 días</li>
+            <li>✓ Sin compromiso</li>
+          </ul>
+        </div>
 
-          <div className="flex flex-col items-center gap-4 mb-16">
-            <button
-              onClick={onOpenConsultation}
-              className="btn-primary w-full sm:w-auto !text-[18px] md:!text-[20px] !py-5 !px-10 md:!px-14 shadow-[4px_4px_0px_#1a1a1a] md:shadow-[6px_6px_0px_#1a1a1a]"
-            >
-              Contáctanos por WhatsApp
-            </button>
-            <span className="font-body font-normal text-[14px] text-[#1a1a1a]">
-              Respuesta en menos de 24 horas garantizada.
-            </span>
-          </div>
-        </ScrollReveal>
-
-        {/* Contact Info Grid */}
-        <ScrollReveal direction="up" delay={0.15}>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left border-t border-[#0a0a0a]/20 pt-12">
-            <div className="p-5 sm:p-6 bg-[#FFFFFF] border border-[#0a0a0a] shadow-[4px_4px_0px_#0a0a0a] md:shadow-[6px_6px_0px_#0a0a0a] flex flex-col justify-between h-full">
-              <div>
-                <span className="font-body text-[11px] font-bold tracking-[0.2em] uppercase text-[#555555] block mb-2">
-                  ATENCIÓN DIRECTA
-                </span>
-                <h4 className="font-headline text-[18px] font-bold uppercase text-[#0a0a0a] mb-2 m-0">
-                  WhatsApp B2B
-                </h4>
-                <p className="font-body text-[14px] text-[#333333] m-0 mb-4 leading-relaxed">
-                  Consultas inmediatas y evaluación de viabilidad de proyectos.
-                </p>
-              </div>
-              <button
-                onClick={onOpenConsultation}
-                className="text-[13px] font-bold text-[#0a0a0a] bg-[#F5F5F5] px-2.5 py-1 border border-[#0a0a0a]/20 self-start hover:bg-[#e8e8e8] hover:border-[#0a0a0a] transition-colors cursor-pointer inline-flex items-center gap-1.5 mt-2"
-              >
-                <span>Hablar con un desarrollador</span>
-              </button>
-            </div>
-
-            <div className="p-5 sm:p-6 bg-[#FFFFFF] border border-[#0a0a0a] shadow-[4px_4px_0px_#0a0a0a] md:shadow-[6px_6px_0px_#0a0a0a] flex flex-col justify-between h-full">
-              <div>
-                <span className="font-body text-[11px] font-bold tracking-[0.2em] uppercase text-[#555555] block mb-2">
-                  PROPUESTAS Y LICITACIONES
-                </span>
-                <h4 className="font-headline text-[18px] font-bold uppercase text-[#0a0a0a] mb-2 m-0">
-                  Correo Electrónico
-                </h4>
-                <p className="font-body text-[14px] text-[#333333] m-0 mb-4 leading-relaxed">
-                  Envíanos los requerimientos de tu empresa o pliego de condiciones.
-                </p>
-              </div>
+        <div className="bg-[#F5F5F5] border-2 border-[#F5F5F5] p-6 md:p-8">
+          {sent ? (
+            <div role="status">
+              <h3 className="font-headline font-black text-3xl m-0 mb-3">¡Listo!</h3>
+              <p className="font-body text-[15px] text-[#333333] leading-relaxed mb-4">
+                Se abrió WhatsApp con tu mensaje. Solo pulsa enviar y te respondemos en menos de 24 horas.
+              </p>
               <a
-                href="mailto:dejesusgonzalezalvarez@gmail.com"
-                className="text-[13px] font-bold text-[#0a0a0a] bg-[#F5F5F5] px-2.5 py-1.5 border border-[#0a0a0a]/20 self-start hover:bg-[#e8e8e8] hover:border-[#0a0a0a] transition-colors inline-block max-w-full break-all mt-2"
+                href={buildWhatsAppUrl(message())}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary w-full"
               >
-                dejesusgonzalezalvarez@gmail.com
+                Abrir WhatsApp de nuevo
               </a>
             </div>
-
-            <div className="p-5 sm:p-6 bg-[#FFFFFF] border border-[#0a0a0a] shadow-[4px_4px_0px_#0a0a0a] md:shadow-[6px_6px_0px_#0a0a0a] flex flex-col justify-between h-full">
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <span className="font-body text-[11px] font-bold tracking-[0.2em] uppercase text-[#555555] block mb-2">
-                  COBERTURA
+                <label htmlFor="lead-name" className={labelClass}>
+                  Tu nombre *
+                </label>
+                <input
+                  id="lead-name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  placeholder="Ej. Carlos Mendoza"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="lead-phone" className={labelClass}>
+                  Tu WhatsApp *
+                </label>
+                <input
+                  id="lead-phone"
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  placeholder="+58 412 1234567"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="lead-details" className={labelClass}>
+                  ¿Qué te quita más tiempo? (opcional)
+                </label>
+                <textarea
+                  id="lead-details"
+                  rows={3}
+                  placeholder="Ej. Llevo pedidos por WhatsApp y se me pierden."
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <label className="flex items-start gap-3 font-body text-[13px] text-[#444444] leading-snug cursor-pointer">
+                <input
+                  type="checkbox"
+                  required
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 accent-[#0a0a0a]"
+                />
+                <span>
+                  Acepto que usen mis datos para contactarme según la{' '}
+                  <a href="/privacidad" target="_blank" rel="noopener noreferrer" className="underline text-[#0a0a0a]">
+                    Política de Privacidad
+                  </a>
+                  .
                 </span>
-                <h4 className="font-headline text-[18px] font-bold uppercase text-[#0a0a0a] mb-2 m-0">
-                  100% Remoto
-                </h4>
-                <p className="font-body text-[14px] text-[#333333] m-0 mb-4 leading-relaxed">
-                  Trabajamos de forma remota para clientes en cualquier parte del mundo.
-                </p>
-              </div>
-              <div className="text-[13px] font-bold text-[#0a0a0a] inline-flex items-center gap-1.5 mt-2 bg-[#F5F5F5] px-2.5 py-1 border border-[#0a0a0a]/20 self-start">
-                <span>🕒</span>
-                <span>Horario: Lun - Sáb (8:00 AM - 7:00 PM)</span>
-              </div>
-            </div>
-          </div>
-        </ScrollReveal>
+              </label>
+              <button type="submit" className="btn-primary w-full">
+                {CTA_LABEL}
+              </button>
+              <p className="font-body text-xs text-[#555555] text-center m-0">
+                ¿Prefieres escribir directo?{' '}
+                <a
+                  href={buildWhatsAppUrl(DEFAULT_WA_MESSAGE)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('click_whatsapp', { location: 'contact_form' })}
+                  className="underline text-[#0a0a0a] font-semibold"
+                >
+                  WhatsApp
+                </a>{' '}
+                o{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="underline text-[#0a0a0a] font-semibold">
+                  correo
+                </a>
+              </p>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );

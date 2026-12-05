@@ -12,7 +12,7 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({ title, updatedAt, chil
       <div className="max-w-[800px] mx-auto px-4 sm:px-8 py-16 md:py-24">
         <a
           href="/"
-          className="font-body text-[13px] font-bold uppercase tracking-wider text-[#555555] hover:text-[#0a0a0a] transition-colors inline-flex items-center gap-1.5 mb-10"
+          className="font-body text-[13px] font-bold uppercase tracking-wider text-[#555555] hover:text-[#0a0a0a] transition-colors flex w-fit items-center gap-1.5 mb-10"
         >
           ← Volver al inicio
         </a>

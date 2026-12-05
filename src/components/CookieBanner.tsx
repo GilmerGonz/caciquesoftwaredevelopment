@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { loadAnalytics } from '../analytics';
 
 const CONSENT_STORAGE_KEY = 'cacique_cookie_consent';
 const CONSENT_TTL_MS = 1000 * 60 * 60 * 24 * 180; // 6 meses
@@ -38,6 +39,7 @@ export const CookieBanner: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (hasAnalyticsConsent()) loadAnalytics();
     if (!getStoredConsent()) {
       // Small delay for smooth entrance
       const timer = setTimeout(() => setIsVisible(true), 1500);
@@ -49,6 +51,7 @@ export const CookieBanner: React.FC = () => {
     const consent: StoredConsent = { status, timestamp: Date.now() };
     localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(consent));
     setIsVisible(false);
+    if (status === 'accepted') loadAnalytics();
   };
 
   const handleAccept = () => saveConsent('accepted');
