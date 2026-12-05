@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CTA_LABEL, CONTACT_EMAIL, buildWhatsAppUrl, DEFAULT_WA_MESSAGE } from '../config';
 import { trackEvent } from '../analytics';
+import { Reveal } from './Reveal';
 
 export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
@@ -29,7 +30,7 @@ export const ContactSection: React.FC = () => {
   return (
     <section id="diagnostico" className="bg-[#0a0a0a] py-16 md:py-24 px-4 sm:px-8">
       <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-start">
-        <div className="text-[#F5F5F5]">
+        <Reveal className="text-[#F5F5F5]">
           <h2 className="font-headline font-black text-[clamp(36px,6vw,66px)] leading-none m-0 mb-5">
             Empieza a tener orden esta semana
           </h2>
@@ -37,9 +38,9 @@ export const ContactSection: React.FC = () => {
             Una llamada gratis de 30 minutos para decirte cómo resolverlo y cuánto costaría.
           </p>
           <p className="font-body text-[15px] text-[#F5F5F5] m-0">Respondemos en menos de 24 horas.</p>
-        </div>
+        </Reveal>
 
-        <div className="bg-[#F5F5F5] border-2 border-[#F5F5F5] p-6 md:p-8">
+        <Reveal delay={150} className="bg-[#F5F5F5] border-2 border-[#F5F5F5] p-6 md:p-8">
           {sent ? (
             <div role="status">
               <h3 className="font-headline font-black text-3xl m-0 mb-3">¡Listo!</h3>
@@ -137,7 +138,7 @@ export const ContactSection: React.FC = () => {
               </p>
             </form>
           )}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
