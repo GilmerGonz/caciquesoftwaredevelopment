@@ -3,15 +3,15 @@ import React from 'react';
 const SOLUTIONS = [
   {
     title: 'Todo en un solo lugar',
-    text: 'Clientes, ventas, inventario y pagos en un panel simple. Sabes cómo va tu negocio en segundos, desde el celular.',
+    text: 'Clientes, ventas y pagos en un panel simple, desde tu celular.',
   },
   {
     title: 'Tareas que se hacen solas',
-    text: 'Recordatorios, facturas, reportes y seguimiento de clientes automáticos. Recuperas horas cada semana.',
+    text: 'Recordatorios, facturas y reportes automáticos. Recuperas horas cada semana.',
   },
   {
     title: 'Atención sin vivir pegado al celular',
-    text: 'Un asistente en WhatsApp con IA responde preguntas y toma pedidos las 24 horas, y deja todo anotado.',
+    text: 'Un asistente en WhatsApp responde y toma pedidos las 24 horas.',
   },
 ];
 
@@ -36,10 +36,6 @@ export const SolutionSection: React.FC = () => {
           ))}
         </div>
 
-        <p className="font-body text-base text-[#333333] mt-10 max-w-2xl">
-          ¿Además necesitas una página web que te traiga clientes y que aparezca en Google? También la
-          creamos, rápida y lista para vender.
-        </p>
       </div>
     </section>
   );

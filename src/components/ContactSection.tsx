@@ -34,14 +34,9 @@ export const ContactSection: React.FC = () => {
             Empieza a tener orden esta semana
           </h2>
           <p className="font-body text-lg font-light text-[#cccccc] leading-relaxed mb-6">
-            Cuéntanos qué te estresa de tu negocio. En una llamada gratis de 30 minutos te decimos cómo
-            resolverlo y cuánto costaría.
+            Una llamada gratis de 30 minutos para decirte cómo resolverlo y cuánto costaría.
           </p>
-          <ul className="list-none p-0 m-0 space-y-2 font-body text-[15px] text-[#F5F5F5]">
-            <li>✓ Respuesta en menos de 24 horas</li>
-            <li>✓ Prototipo funcional en 3 días</li>
-            <li>✓ Sin compromiso</li>
-          </ul>
+          <p className="font-body text-[15px] text-[#F5F5F5] m-0">Respondemos en menos de 24 horas.</p>
         </div>
 
         <div className="bg-[#F5F5F5] border-2 border-[#F5F5F5] p-6 md:p-8">

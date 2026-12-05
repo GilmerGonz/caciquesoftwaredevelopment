@@ -4,15 +4,15 @@ import { CTA_LABEL } from '../config';
 const STEPS = [
   {
     title: 'Conversamos 30 minutos',
-    text: 'Nos cuentas qué te quita tiempo o te genera estrés. Tú hablas, nosotros tomamos nota. Es gratis.',
+    text: 'Nos cuentas qué te estresa. Es gratis.',
   },
   {
     title: 'Pruebas tu prototipo en 3 días',
-    text: 'Ves tu sistema funcionando antes de decidir nada más. Sin sorpresas.',
+    text: 'Ves tu sistema funcionando antes de decidir.',
   },
   {
     title: 'Lo lanzamos y te acompañamos',
-    text: 'Entrega final, capacitación en video y 30 días de garantía. El software es tuyo.',
+    text: 'Entrega final, capacitación y 30 días de garantía.',
   },
 ];
 

@@ -1,9 +1,8 @@
 import React from 'react';
 
 const PAINS = [
-  'Los pedidos y clientes se pierden entre cientos de chats de WhatsApp.',
-  'Llevas las cuentas en Excel, en un cuaderno o de memoria.',
-  'Repites las mismas tareas todos los días y no te alcanza el tiempo.',
+  'Tus pedidos y clientes se pierden entre chats de WhatsApp.',
+  'Llevas las cuentas en Excel, un cuaderno o de memoria.',
   'Si no estás tú, nada funciona.',
 ];
 

@@ -4,7 +4,6 @@ import { HeroSection } from './components/HeroSection';
 import { PainSection } from './components/PainSection';
 import { SolutionSection } from './components/SolutionSection';
 import { ProcessSection } from './components/ProcessSection';
-import { TrustSection } from './components/TrustSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -19,7 +18,6 @@ export const Landing: React.FC = () => (
       <PainSection />
       <SolutionSection />
       <ProcessSection />
-      <TrustSection />
       <FaqSection />
       <ContactSection />
     </main>

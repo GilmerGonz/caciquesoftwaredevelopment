@@ -15,13 +15,12 @@ export const HeroSection: React.FC = () => {
         <div>
           <span className="badge mb-6">Software para dueños de negocio</span>
           <h1 className="font-headline font-black text-[clamp(46px,8vw,92px)] leading-[0.95] tracking-tight m-0 mb-6">
-            Menos estrés.
+            Menos estrés,
             <br />
-            Más orden en tu negocio.
+            más orden en tu negocio
           </h1>
           <p className="font-body text-lg md:text-xl font-light text-[#333333] leading-relaxed max-w-xl mb-8">
-            Cambiamos el caos de WhatsApp, Excel y papeles por un software simple, hecho a tu medida,
-            para que tengas clientes, ventas y tareas bajo control, sin depender de nadie.
+            Cambiamos el caos de WhatsApp, Excel y papeles por un software simple, hecho a tu medida.
           </p>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
